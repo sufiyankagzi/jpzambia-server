@@ -3,9 +3,11 @@ const cors = require("cors");
 require("dotenv").config();
 
 const pool = require("./config/db");
+const createTables = require("./config/createTables");
 
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
+const partyRoutes = require("./routes/partyRoutes");
 
 const app = express();
 
@@ -15,6 +17,9 @@ app.use(express.json());
 // ROUTES
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
+app.use("/api/parties", partyRoutes);
+
+createTables();
 
 // HOME
 app.get("/", (req, res) => {
