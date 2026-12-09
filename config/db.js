@@ -5,7 +5,15 @@ const path = require("path");
 
 dotenv.config();
 
-const caPath = path.join(__dirname, "../cert/ca.pem");
+// LOCAL + RENDER CERTIFICATE PATH
+const caPath =
+    process.env.CA_CERT_PATH ||
+    (process.env.NODE_ENV === "production"
+        ? "/etc/secrets/ca.pem"
+        : path.join(__dirname, "../cert/ca.pem"));
+
+// SSL CERTIFICATE
+const ca = fs.readFileSync(caPath);
 
 const pool = mysql.createPool({
     host: process.env.DB_HOST,
@@ -15,7 +23,8 @@ const pool = mysql.createPool({
     database: process.env.DB_NAME,
 
     ssl: {
-        ca: fs.readFileSync(caPath)
+        ca: ca,
+        minVersion: "TLSv1.2"
     },
 
     waitForConnections: true,
