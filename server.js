@@ -19,6 +19,17 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/parties", partyRoutes);
 
+console.log("Registering Auth Routes...");
+app.use("/api/auth", authRoutes);
+
+console.log("Registering User Routes...");
+app.use("/api/users", userRoutes);
+
+console.log("Registering Party Routes...");
+app.use("/api/parties", partyRoutes);
+
+console.log("All Routes Registered Successfully");
+
 createTables();
 
 // HOME
