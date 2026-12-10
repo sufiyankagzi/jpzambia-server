@@ -83,6 +83,34 @@ const createTables = async () => {
             )
         `);
 
+                // =====================================
+        // RECEIPTS TABLE
+        // =====================================
+
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS receipts (
+                id BIGINT AUTO_INCREMENT PRIMARY KEY,
+                receiptno VARCHAR(50) NOT NULL UNIQUE,
+                receiptdate DATE NOT NULL,
+                partyid BIGINT NOT NULL,
+                amount DECIMAL(15,2) NOT NULL DEFAULT 0.00,
+                paymentmode ENUM('Cash','Bank','Other') NOT NULL DEFAULT 'Cash',
+                transactionreference VARCHAR(100),
+                remarks TEXT,
+                createdat TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                updatedat TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                    ON UPDATE CURRENT_TIMESTAMP,
+
+                INDEX idxreceiptparty (partyid),
+                INDEX idxreceiptdate (receiptdate),
+
+                CONSTRAINT fkreceiptparty
+                    FOREIGN KEY (partyid)
+                    REFERENCES parties(id)
+                    ON DELETE RESTRICT
+            )
+        `);
+        
         console.log("All Database Tables Created Successfully");
 
     } catch (error) {

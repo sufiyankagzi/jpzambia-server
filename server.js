@@ -9,6 +9,7 @@ const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const partyRoutes = require("./routes/partyRoutes");
 const deliveryChallanRoutes = require("./routes/deliveryChallanRoutes");
+const receiptRoutes = require("./routes/receiptRoutes");
 
 const app = express();
 
@@ -29,6 +30,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/parties", partyRoutes);
 app.use("/api/delivery-challans", deliveryChallanRoutes);
+app.use("/api/receipts", receiptRoutes);
 
 console.log("Registering Auth Routes...");
 app.use("/api/auth", authRoutes);
