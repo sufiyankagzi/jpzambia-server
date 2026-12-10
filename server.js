@@ -8,16 +8,27 @@ const createTables = require("./config/createTables");
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const partyRoutes = require("./routes/partyRoutes");
+const deliveryChallanRoutes = require("./routes/deliveryChallanRoutes");
 
 const app = express();
 
+const path = require("path");
+
+
 app.use(cors());
 app.use(express.json());
+
+app.use(
+    "/uploads",
+    express.static(path.join(__dirname, "uploads"))
+);
+
 
 // ROUTES
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/parties", partyRoutes);
+app.use("/api/delivery-challans", deliveryChallanRoutes);
 
 console.log("Registering Auth Routes...");
 app.use("/api/auth", authRoutes);
