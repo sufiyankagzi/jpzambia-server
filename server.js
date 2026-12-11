@@ -10,6 +10,8 @@ const userRoutes = require("./routes/userRoutes");
 const partyRoutes = require("./routes/partyRoutes");
 const deliveryChallanRoutes = require("./routes/deliveryChallanRoutes");
 const receiptRoutes = require("./routes/receiptRoutes");
+const backupRoutes = require("./routes/backupRoutes");
+const startBackupScheduler = require("./backup/backupScheduler");
 
 const app = express();
 
@@ -31,6 +33,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/parties", partyRoutes);
 app.use("/api/delivery-challans", deliveryChallanRoutes);
 app.use("/api/receipts", receiptRoutes);
+app.use("/api/backup", backupRoutes);
 
 console.log("Registering Auth Routes...");
 app.use("/api/auth", authRoutes);
@@ -78,4 +81,5 @@ const PORT = process.env.PORT || 5000;
 
 app.listen(PORT, () => {
     console.log(`JP ZAMBIA ERP Server Running on Port ${PORT}`);
+    startBackupScheduler();
 });

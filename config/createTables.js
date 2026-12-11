@@ -110,6 +110,39 @@ const createTables = async () => {
                     ON DELETE RESTRICT
             )
         `);
+
+                // =====================================
+        // BACKUP HISTORY TABLE
+        // =====================================
+
+        await pool.query(`
+            CREATE TABLE IF NOT EXISTS backuphistory (
+                id BIGINT AUTO_INCREMENT PRIMARY KEY,
+
+                backupdate TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                backuptype ENUM('Manual','Automatic')
+                    DEFAULT 'Manual',
+
+                databasefile VARCHAR(255),
+
+                attachmentsfile VARCHAR(255),
+
+                databasesize VARCHAR(30),
+
+                attachmentssize VARCHAR(30),
+
+                status ENUM('Success','Failed')
+                    DEFAULT 'Success',
+
+                message TEXT,
+
+                createdat TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+
+                INDEX idxbackupdate (backupdate),
+                INDEX idxbackupstatus (status)
+            )
+        `);
         
         console.log("All Database Tables Created Successfully");
 
