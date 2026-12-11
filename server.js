@@ -11,6 +11,7 @@ const partyRoutes = require("./routes/partyRoutes");
 const deliveryChallanRoutes = require("./routes/deliveryChallanRoutes");
 const receiptRoutes = require("./routes/receiptRoutes");
 const backupRoutes = require("./routes/backupRoutes");
+const partyLedgerRoutes = require("./routes/partyLedgerRoutes");
 const startBackupScheduler = require("./backup/backupScheduler");
 
 const app = express();
@@ -34,6 +35,7 @@ app.use("/api/parties", partyRoutes);
 app.use("/api/delivery-challans", deliveryChallanRoutes);
 app.use("/api/receipts", receiptRoutes);
 app.use("/api/backup", backupRoutes);
+app.use("/api/party-ledger", partyLedgerRoutes);
 
 console.log("Registering Auth Routes...");
 app.use("/api/auth", authRoutes);
